@@ -1,15 +1,16 @@
 [Unit]
 Description=RoofRadar — live aircraft map around the house (port 8420)
-Documentation=file:///home/randompc/roofradar/README.md
+Documentation=https://github.com/dheerajsharma1990/roofradar
 After=network-online.target
 Wants=network-online.target
 
 [Service]
 Type=simple
 User=randompc
-WorkingDirectory=/home/randompc/roofradar
-ExecStart=/usr/bin/node /home/randompc/roofradar/server.js
+WorkingDirectory=/srv/deploy/roofradar
+ExecStart=/usr/bin/node /srv/deploy/roofradar/server.js
 Environment=NODE_ENV=production
+Environment=ROOFRADAR_CONFIG=/etc/roofradar/config.json
 # Restart on crash and on clean exit; the map should always be up.
 Restart=always
 RestartSec=5

@@ -8,7 +8,10 @@ import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
-const config = JSON.parse(fs.readFileSync(path.join(__dirname, 'config.json'), 'utf8'));
+// Config path: $ROOFRADAR_CONFIG (the deployed service sets /etc/roofradar/config.json,
+// outside the deploy clone), else config.json next to this file (local dev).
+const configPath = process.env.ROOFRADAR_CONFIG || path.join(__dirname, 'config.json');
+const config = JSON.parse(fs.readFileSync(configPath, 'utf8'));
 
 const KM_PER_NM = 1.852;
 // Beyond radiusKm we still track aircraft out to skyRadiusKm, but only those

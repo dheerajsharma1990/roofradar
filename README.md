@@ -18,13 +18,19 @@ node server.js
 # open http://localhost:8420  (or http://<lan-ip>:8420 from another device)
 ```
 
-Runs at boot as a systemd service (`roofradar.service`, see `roofradar.service` in this folder):
+Runs at boot as a systemd service (`roofradar.service` in this folder). On the server it runs from a
+deploy-only clone at `/srv/deploy/roofradar` with its config at `/etc/roofradar/config.json`
+(set via `ROOFRADAR_CONFIG`); develop elsewhere, push, then deploy:
 
 ```bash
-sudo cp roofradar.service /etc/systemd/system/ && sudo systemctl daemon-reload && sudo systemctl enable --now roofradar
+# first time on the server
+sudo git clone https://github.com/dheerajsharma1990/roofradar.git /srv/deploy/roofradar
+sudo install -d /etc/roofradar && sudo cp config.example.json /etc/roofradar/config.json   # then edit
+/srv/deploy/roofradar/deploy.sh      # installs + (re)starts the unit
+
 systemctl status roofradar      # state
 journalctl -u roofradar -f      # logs
-sudo systemctl restart roofradar  # after editing config.json
+sudo systemctl restart roofradar  # after editing /etc/roofradar/config.json
 ```
 
 If you run a host firewall, open the port for your LAN only.
@@ -35,7 +41,7 @@ If you run a host firewall, open the port for your LAN only.
 cp config.example.json config.json   # then edit
 ```
 
-`config.json` is gitignored so your home coordinates never end up in the repo. Keys:
+`config.json` is gitignored so your home coordinates never end up in the repo (local dev reads `./config.json`; the service reads `$ROOFRADAR_CONFIG`). Keys:
 
 | key | meaning |
 |---|---|
